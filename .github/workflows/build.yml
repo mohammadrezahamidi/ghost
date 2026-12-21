@@ -20,6 +20,11 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses || true
 
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
       - name: Find and unzip project
         run: |
           ZIPFILE=$(find . -maxdepth 2 -iname "*.zip" | head -n 1)
@@ -31,7 +36,7 @@ jobs:
         run: |
           PROJECT_DIR=$(dirname "$(find extracted_project -name settings.gradle.kts | head -n 1)")
           cd "$PROJECT_DIR"
-          gradle assembleDebug --stacktrace
+          gradle-8.9 assembleDebug --stacktrace || gradle assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
